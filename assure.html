@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPDP & AI Readiness Check</title>
+<meta name="description" content="Free 3-minute DPDP Act and AI governance readiness check for Indian companies. Get a score, your gaps, and a fixed-price readiness audit from Shastra AI before the 13 May 2027 DPDP deadline.">
+<link rel="canonical" href="https://shastra.io/assure">
+<meta property="og:title" content="DPDP & AI Readiness Check — Shastra Assure">
+<meta property="og:description" content="Free 3-minute DPDP Act and AI governance readiness check for Indian companies.">
+<meta property="og:url" content="https://shastra.io/assure">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","name":"Shastra AI","url":"https://shastra.io","parentOrganization":{"@type":"Organization","name":"Hridtech Private Limited"},"award":"The Economic Times Most Innovative AI Product Award 2026"},
+{"@type":"Service","name":"Shastra Assure — DPDP & AI Readiness Audit","provider":{"@type":"Organization","name":"Shastra AI"},"areaServed":"IN","offers":{"@type":"Offer","price":"150000","priceCurrency":"INR"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the DPDP compliance deadline in India?","acceptedAnswer":{"@type":"Answer","text":"The DPDP Rules were notified in November 2025. Consent Manager provisions apply from 13 November 2026, and the main obligations on consent, security, breach reporting and user rights apply from 13 May 2027."}},
+{"@type":"Question","name":"Does the DPDP Act apply to small businesses?","acceptedAnswer":{"@type":"Answer","text":"Yes. It applies to any organisation that processes digital personal data of people in India, whatever its size or sector."}},
+{"@type":"Question","name":"Is ISO 42001 mandatory in India?","acceptedAnswer":{"@type":"Answer","text":"No. ISO/IEC 42001 is voluntary. BIS has adopted it as an Indian standard and MeitY's AI Governance Guidelines refer to it, and it increasingly appears in enterprise procurement."}},
+{"@type":"Question","name":"What is the penalty for breaking the DPDP Act?","acceptedAnswer":{"@type":"Answer","text":"The Act allows penalties of up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach, with other penalties for other failures."}},
+{"@type":"Question","name":"Can Shastra AI certify my company to ISO 42001?","acceptedAnswer":{"@type":"Answer","text":"No. Only accredited certification bodies issue ISO certificates. Shastra AI prepares you for DPDP compliance and ISO 42001 readiness."}}
+]}]}
+</script>
+<style>
+/* VOICE: calm, exact, like a good auditor — no fear-selling.
+   IDEA: an audit report you fill in yourself; the score is the stamp.
+   PICTURE: the working checker with a live score dial, first screen.
+   COLOUR and TYPE: Atlas plate — deep sea ground, sky, white, signal pink for risk. Hanken Grotesk.
+   LAYOUT: modest header, checker + dial, then deadline strip, offer, FAQ, footer. */
+:root{color-scheme:dark;--bg:#0a2540;--panel:#10325a;--panel2:#153d6b;--line:#24507f;--ink:#ffffff;--muted:#b9cde3;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe0b0;--mid:#ffd27a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:18px;letter-spacing:.01em}.logo span{color:var(--sky);font-weight:400}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}.top nav a{color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--ink)}
+h1{font-weight:300;font-size:clamp(32px,4.6vw,52px);line-height:1.05;text-wrap:balance;margin:0 0 12px}
+h2{font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;text-wrap:balance;margin:0 0 18px}
+.lede{color:var(--muted);font-size:17px;max-width:64ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.q{padding:14px 0;border-bottom:1px solid var(--line)}.q:last-child{border-bottom:0}
+.q p{margin:0 0 10px;font-size:16px}.q small{color:var(--muted);display:block;font-size:13px;margin:-6px 0 10px}
+.tag{font-size:13px;color:var(--sky);margin-right:6px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);cursor:pointer}
+.opts button[aria-pressed=true][data-v="2"]{background:#1e5a4a;border-color:var(--ok)}
+.opts button[aria-pressed=true][data-v="1"]{background:#5a4a1e;border-color:var(--mid)}
+.opts button[aria-pressed=true][data-v="0"]{background:#5a1e33;border-color:var(--pink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:18px}
+.dial{display:grid;place-items:center;padding:8px 0}
+.dial svg{width:min(260px,70vw);height:auto}
+.verdict{font-size:22px;font-weight:600;text-align:center;margin:4px 0 2px}
+.vsub{color:var(--muted);text-align:center;margin:0;font-size:15px}
+.gaps{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.gaps li::marker{color:var(--pink)}
+.gaps .p::marker{color:var(--mid)}
+.empty{color:var(--muted);font-size:15px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--pink);color:#1a0610;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.strip{background:var(--panel)}
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.date b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:300;white-space:nowrap}
+.date span{color:var(--muted);font-size:15px}
+.date.now b{color:var(--pink)}
+.count{font-size:clamp(40px,6vw,64px);font-weight:300;line-height:1;color:var(--sky)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan h3{margin:0 0 4px;font-size:20px;font-weight:600}
+.price{font-size:30px;font-weight:300;margin:6px 0 2px;white-space:nowrap}
+.plan ul{padding-left:18px;margin:12px 0 0;color:var(--muted);font-size:15px;display:flex;flex-direction:column;gap:6px}
+.plan.main{border-color:var(--sky);background:var(--panel2)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-size:17px;font-weight:500;min-height:32px}
+details p{color:var(--muted);margin:10px 0 0;max-width:70ch}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer p{margin:0 0 8px;max-width:90ch}
+.toast{min-height:20px;font-size:14px;color:var(--ok);margin:8px 0 0}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.plans{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dates{grid-template-columns:minmax(0,1fr)}.top nav{gap:12px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){#arc{transition:stroke-dashoffset .5s ease,stroke .3s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" style="color:inherit;text-decoration:none">Shastra <span>Assure</span></a>
+  <nav aria-label="Sections"><a href="#check">Free check</a><a href="#deadline">Deadlines</a><a href="#audit">Audit</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<main>
+<section class="band" id="check">
+  <div class="wrap">
+    <h1>Is your company ready for India's DPDP Act and AI rules?</h1>
+    <p class="lede">Twelve questions, three minutes. You get a readiness score and a list of your gaps. Nothing is sent anywhere unless you choose to email it.</p>
+    <div class="grid">
+      <div class="card" id="qs" aria-label="Readiness questions"></div>
+      <aside class="side">
+        <div class="card">
+          <div class="dial">
+            <svg viewBox="0 0 220 130" role="img" aria-labelledby="scoreLabel">
+              <path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#24507f" stroke-width="16" stroke-linecap="round"/>
+              <path id="arc" d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#8fd3ff" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+              <text id="scoreNum" x="110" y="102" text-anchor="middle" fill="#ffffff" font-size="44" font-weight="300" font-family="Hanken Grotesk, sans-serif">–</text>
+              <text x="110" y="124" text-anchor="middle" fill="#b9cde3" font-size="12" font-family="Hanken Grotesk, sans-serif">out of 100</text>
+            </svg>
+          </div>
+          <p class="verdict" id="scoreLabel">Answer to see your score</p>
+          <p class="vsub" id="progress">0 of 12 answered</p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px;font-size:18px;font-weight:600">Your gaps</h3>
+          <div id="gapBox"><p class="empty">Your gaps appear here as you answer.</p></div>
+          <div class="row" style="margin-top:16px">
+            <a class="btn" id="mailBtn" href="mailto:hello@shastra.io">Email my results</a>
+            <button class="btn ghost" id="copyBtn" type="button">Copy results</button>
+          </div>
+          <p class="toast" id="toast" role="status"></p>
+          <p class="note">Or write to hello@shastra.io. This check is a self-assessment, not legal advice.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band strip" id="deadline">
+  <div class="wrap">
+    <h2>The DPDP clock is already running</h2>
+    <div class="row" style="gap:16px;align-items:baseline;margin-bottom:22px">
+      <span class="count" id="days">–</span><span style="color:var(--muted)">days left until full DPDP compliance is due</span>
+    </div>
+    <div class="dates">
+      <div class="date"><b>14 Nov 2025</b><span>DPDP Rules notified. The 18-month countdown starts.</span></div>
+      <div class="date"><b>13 Nov 2026</b><span>Consent Manager provisions come into force.</span></div>
+      <div class="date now"><b>13 May 2027</b><span>Main duties apply: consent, notices, security, breach reporting, user rights.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="audit">
+  <div class="wrap">
+    <h2>Close the gaps in three weeks, at a fixed price</h2>
+    <p class="lede">We map your personal data and AI use, check them against the DPDP Act and Rules and ISO/IEC 42001, and hand you a fix plan your team can follow.</p>
+    <div class="plans">
+      <div class="card plan">
+        <h3>Readiness check</h3>
+        <div class="price">Free</div>
+        <span class="note" style="margin:0">Three minutes, on this page</span>
+        <ul><li>Score across 7 DPDP and 5 AI areas</li><li>List of gaps, in priority order</li><li>Email it to your team</li></ul>
+      </div>
+      <div class="card plan main">
+        <h3>DPDP + AI Readiness Audit</h3>
+        <div class="price">₹1,50,000</div>
+        <span class="note" style="margin:0">+ GST · fixed fee · about 3 weeks</span>
+        <ul><li>Personal data map: what, where, who has access</li><li>Gap report against the DPDP Act and Rules</li><li>Register of every AI system you build or use</li><li>Draft privacy notice, breach plan and AI use policy</li><li>Prioritised 90-day fix plan</li></ul>
+        <div class="row" style="margin-top:16px"><a class="btn" href="mailto:hello@shastra.io?subject=Readiness%20audit%20enquiry">Book the audit</a></div>
+      </div>
+      <div class="card plan">
+        <h3>ISO 42001 readiness</h3>
+        <div class="price">Quoted</div>
+        <span class="note" style="margin:0">After the audit, by scope</span>
+        <ul><li>AI management system set up to ISO/IEC 42001</li><li>Policies, risk register, controls, internal audit</li><li>Ready for an accredited body's certification audit</li></ul>
+      </div>
+    </div>
+    <p class="note" style="margin-top:18px">From Shastra AI, part of Hridtech Private Limited, winner of The Economic Times Most Innovative AI Product Award 2026.</p>
+  </div>
+</section>
+
+<section class="band strip" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <h2>Questions people ask</h2>
+    <details open><summary>What is the DPDP compliance deadline?</summary><p>The DPDP Rules were notified in November 2025. Consent Manager provisions apply from 13 November 2026. The main obligations on consent, notices, security safeguards, breach reporting and user rights apply from 13 May 2027.</p></details>
+    <details><summary>Does the DPDP Act apply to a small business?</summary><p>Yes. It applies to any organisation that processes the digital personal data of people in India, whatever its size or sector. Customer lists, staff records and website forms all count.</p></details>
+    <details><summary>Is ISO 42001 mandatory in India?</summary><p>No, it is voluntary. BIS has adopted it as an Indian standard (IS/ISO/IEC 42001:2023) and MeitY's AI Governance Guidelines refer to it. Enterprise buyers and companies selling AI abroad increasingly ask for it.</p></details>
+    <details><summary>What can a DPDP breach cost?</summary><p>The Act allows penalties of up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach, with separate penalties for other failures.</p></details>
+    <details><summary>Can you certify us to ISO 42001?</summary><p>No. Only accredited certification bodies issue ISO certificates. We prepare you, so that the certification audit goes smoothly.</p></details>
+    <details><summary>Is this legal advice?</summary><p>No. The audit is a compliance and governance review. Where you need a legal opinion, we will tell you, and you should take it from a qualified lawyer.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Shastra Assure is a service of Shastra AI, Hridtech Private Limited, Bengaluru. Contact: hello@shastra.io</p>
+    <p>This page and the readiness check are general information, not legal advice. Shastra AI does not issue ISO certificates. ISO/IEC 42001 certification is issued only by accredited certification bodies.</p>
+  </div>
+</footer>
+
+<script>
+{
+const Q=[
+ {a:"DPDP",t:"Do you have a written map of the personal data you collect, where it is stored and who can access it?",fix:"Build a personal data map: every form, system and spreadsheet that holds personal data."},
+ {a:"DPDP",t:"Does every place you collect personal data show a clear notice and take consent that people can easily withdraw?",fix:"Rewrite notices and consent flows in plain language, with a simple way to withdraw."},
+ {a:"DPDP",t:"Can people ask to see, correct or erase their data, and do you have a process to answer on time?",fix:"Set up a user-rights request process with an owner and a response deadline."},
+ {a:"DPDP",t:"Do you have a written breach plan, including how you would tell the Data Protection Board and affected people?",fix:"Write and rehearse a breach response plan, including Board and user notification."},
+ {a:"DPDP",t:"Do your vendors and processors have contracts that cover their data protection duties?",fix:"Add data protection clauses to every vendor and processor contract."},
+ {a:"DPDP",t:"Do you delete personal data once you no longer need it, on a written schedule?",fix:"Agree a retention schedule and delete data that is past it."},
+ {a:"DPDP",t:"If you hold data on anyone under 18, do you get verifiable parental consent?",hint:"Choose Yes if you hold no data on under-18s.",fix:"Add verifiable parental consent before processing any child's data."},
+ {a:"AI",t:"Do you keep a list of every AI system you build or use, including tools like ChatGPT that staff use?",fix:"Create an AI system register, including staff use of public AI tools."},
+ {a:"AI",t:"Is the personal data that goes into AI models and tools controlled and recorded?",fix:"Set rules on which data may enter AI tools, and log what does."},
+ {a:"AI",t:"Is one named person accountable for AI risk, with a written AI use policy?",fix:"Name an AI risk owner and publish an internal AI use policy."},
+ {a:"AI",t:"Do you test AI outputs for errors and bias before and after launch, and keep the records?",fix:"Add pre-launch and periodic testing for errors and bias, with records kept."},
+ {a:"AI",t:"Can you explain to a customer how an AI decision about them was made, and offer a human review?",fix:"Document how AI decisions are made and offer a human review route."}
+];
+const ans=new Array(Q.length).fill(null);
+const L={2:"Yes",1:"Partly",0:"No"};
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map((q,i)=>`<div class="q"><p><span class="tag">${q.a}</span>${i+1}. ${q.t}</p>${q.hint?`<small>${q.hint}</small>`:''}<div class="opts" role="group" aria-label="Question ${i+1}">${[2,1,0].map(v=>`<button type="button" data-q="${i}" data-v="${v}" aria-pressed="false">${L[v]}</button>`).join('')}</div></div>`).join('');
+const arc=document.getElementById('arc'),num=document.getElementById('scoreNum'),lab=document.getElementById('scoreLabel'),prog=document.getElementById('progress'),gapBox=document.getElementById('gapBox'),mail=document.getElementById('mailBtn'),toast=document.getElementById('toast');
+function summary(s){
+  const lines=Q.map((q,i)=>ans[i]===null?null:`${i+1}. [${L[ans[i]]}] ${q.t}`).filter(Boolean);
+  return `DPDP & AI readiness score: ${s===null?'not finished':s+'/100'}\n\n${lines.join('\n')}\n\nGaps to fix:\n${gaps().map(g=>'- '+g.fix).join('\n')||'- none flagged'}`;
+}
+function gaps(){return Q.map((q,i)=>({i,v:ans[i],fix:q.fix})).filter(g=>g.v!==null&&g.v<2).sort((a,b)=>a.v-b.v)}
+function render(){
+  const done=ans.filter(v=>v!==null);
+  prog.textContent=`${done.length} of ${Q.length} answered`;
+  let s=null;
+  if(done.length){
+    s=Math.round(done.reduce((a,b)=>a+b,0)/(done.length*2)*100);
+    num.textContent=s;
+    arc.setAttribute('stroke-dashoffset',String(283-283*s/100));
+    const c=s<41?'#ff5c8a':s<71?'#ffd27a':'#7fe0b0';
+    arc.setAttribute('stroke',c);
+    lab.textContent=s<41?'High risk: big gaps':s<71?'Partly ready: real gaps':'In good shape';
+    if(done.length<Q.length)lab.textContent+=' so far';
+  }
+  const g=gaps();
+  gapBox.innerHTML=g.length?`<ol class="gaps">${g.map(x=>`<li class="${x.v===1?'p':''}">${x.fix}</li>`).join('')}</ol>`:`<p class="empty">${done.length?'No gaps flagged yet.':'Your gaps appear here as you answer.'}</p>`;
+  mail.href='mailto:hello@shastra.io?subject='+encodeURIComponent('DPDP & AI readiness results')+'&body='+encodeURIComponent(summary(done.length===Q.length?s:null));
+  try{localStorage.setItem('sa_answers',JSON.stringify(ans))}catch(e){}
+}
+qs.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-q]');if(!b)return;
+  const i=+b.dataset.q,v=+b.dataset.v;
+  ans[i]=ans[i]===v?null:v;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===ans[i])));
+  render();
+});
+document.getElementById('copyBtn').addEventListener('click',()=>{
+  const done=ans.filter(v=>v!==null);
+  const s=done.length===Q.length?Math.round(done.reduce((a,b)=>a+b,0)/(Q.length*2)*100):null;
+  const t=summary(s);
+  try{navigator.clipboard.writeText(t).then(()=>{toast.textContent='Copied. Paste it into an email to your team.'},()=>{toast.textContent='Copy was blocked here. Use Email my results instead.'})}catch(e){toast.textContent='Copy was blocked here. Use Email my results instead.'}
+});
+try{const saved=JSON.parse(localStorage.getItem('sa_answers')||'null');if(Array.isArray(saved)&&saved.length===Q.length){saved.forEach((v,i)=>{if(v===0||v===1||v===2){ans[i]=v;qs.querySelectorAll(`button[data-q="${i}"]`).forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.v===v)))}})}}catch(e){}
+render();
+const d=Math.ceil((new Date('2027-05-13T00:00:00+05:30')-new Date())/86400000);
+document.getElementById('days').textContent=d>0?String(d):'0';
+}
+</script>
+</body>
+</html>
