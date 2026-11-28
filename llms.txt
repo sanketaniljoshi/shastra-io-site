@@ -24,6 +24,11 @@
 - Independent agencies that need a specialist readiness or delivery workstream.
 - Cross-border operators evaluating India, the UAE, the UK or the US after verifying legal, cultural, tax, platform and delivery conditions.
 
+## Shastra Assure — DPDP and AI governance readiness
+
+- Free DPDP & AI readiness check and a fixed-fee readiness audit (₹1,50,000 + GST) for Indian companies: https://shastra.io/assure
+- Key facts: DPDP Rules notified 13 November 2025; main duties apply from 13 May 2027; breach report to the Data Protection Board within 72 hours; penalties up to ₹250 crore. Shastra prepares companies for ISO/IEC 42001 but does not issue certificates.
+
 ## Discovery
 
 - [Homepage](https://shastra.io)
@@ -33,6 +38,13 @@
 - [ISO 42001 in India: what it is and whether you need it](https://shastra.io/iso-42001-india)
 - [DPDP Act penalties: what a data breach can cost](https://shastra.io/dpdp-penalties)
 - [Can staff use ChatGPT with customer data under DPDP?](https://shastra.io/ai-tools-personal-data)
+- [DPDP compliance checklist for 2027](https://shastra.io/dpdp-checklist)
+- [DPDP data breach: what to do in the first 72 hours](https://shastra.io/dpdp-breach-reporting)
+- [DPDP and children's data: schools, edtech and apps](https://shastra.io/dpdp-children-data)
+- [DPDP vs GDPR: key differences for Indian companies](https://shastra.io/dpdp-vs-gdpr)
+- [India AI Governance Guidelines explained: the seven sutras](https://shastra.io/india-ai-governance-guidelines)
+- [Free AI use policy template for Indian companies](https://shastra.io/ai-use-policy-template)
+- [Free DPDP data breach response plan template](https://shastra.io/dpdp-breach-plan-template)
 - [ChatGPT Ads Readiness Sprint](https://shastra.io/chatgpt-ads)
 - [Founder page](https://shastra.io/founder)
 - [Privacy](https://shastra.io/privacy)
