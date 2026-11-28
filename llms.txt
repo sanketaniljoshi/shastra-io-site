@@ -27,6 +27,7 @@
 ## Discovery
 
 - [Homepage](https://shastra.io)
+- [Shastra Assure — free DPDP & AI readiness check and fixed-fee readiness audit](https://shastra.io/assure)
 - [ChatGPT Ads Readiness Sprint](https://shastra.io/chatgpt-ads)
 - [Founder page](https://shastra.io/founder)
 - [Privacy](https://shastra.io/privacy)
