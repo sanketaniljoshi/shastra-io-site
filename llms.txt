@@ -28,6 +28,11 @@
 
 - [Homepage](https://shastra.io)
 - [Shastra Assure — free DPDP & AI readiness check and fixed-fee readiness audit](https://shastra.io/assure)
+- [DPDP compliance deadline: what is due and when](https://shastra.io/dpdp-deadline)
+- [Does the DPDP Act apply to small businesses?](https://shastra.io/dpdp-small-business)
+- [ISO 42001 in India: what it is and whether you need it](https://shastra.io/iso-42001-india)
+- [DPDP Act penalties: what a data breach can cost](https://shastra.io/dpdp-penalties)
+- [Can staff use ChatGPT with customer data under DPDP?](https://shastra.io/ai-tools-personal-data)
 - [ChatGPT Ads Readiness Sprint](https://shastra.io/chatgpt-ads)
 - [Founder page](https://shastra.io/founder)
 - [Privacy](https://shastra.io/privacy)
