@@ -111,4 +111,17 @@ function clear(){out.textContent='';rows.forEach(r=>r.querySelector('p').hidden=
 box.addEventListener('change',clear);
 buttons[0].onclick=()=>{clear();let picks=rows.map(r=>r.querySelector(':checked'));if(picks.includes(null)){out.textContent='Choose one answer in every section.';return}
 let score=0;rows.forEach((r,i)=>{let right=+picks[i].value===keys[i],p=r.querySelector('p');score+=Number(right);p.dataset.reason??=p.textContent;p.textContent=(right?'Correct. ':'Review. ')+p.dataset.reason;p.hidden=false});out.textContent=score+' / '+rows.length+' correct. Read the explanation below each choice.'};
-buttons[1].onclick=()=>{clear();box.querySelectorAll('input').forEach(i=>i.checked=false);box.querySelector('input').focus()}})()</script><footer><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20for%20a%20workflow%20review">Request a workflow review</a> &middot; Opens email. Use fictional examples only.</footer></section></main></body></html>
+buttons[1].onclick=()=>{clear();box.querySelectorAll('input').forEach(i=>i.checked=false);box.querySelector('input').focus()}})()</script><section id="trial-log"><h2>How many route suggestions were wrong?</h2>
+<p>Test the 40-message rule above. Enter one outcome per message. A referral means the system declined to suggest a queue. Count a wrong suggestion even when a person corrected it. This rehearsal runs in your browser and sends no figures.</p>
+<div id="routingReview"><label>Correct suggestions <input type="text" inputmode="numeric" value="30"></label>
+<label>Wrong suggestions <input type="text" inputmode="numeric" value="2"></label>
+<label>Manual referrals <input type="text" inputmode="numeric" value="8"></label>
+<label><input type="checkbox"> An unauthorised action occurred</label>
+<button type="button">Restore example</button><p role="status"></p></div>
+<p>Accuracy uses suggestions only. Coverage here counts correct suggestions across all 40 messages. Always inspect errors before another trial. This is not permission to automate.</p></section>
+<script>(()=>{const root=document.getElementById('routingReview'),inputs=[...root.querySelectorAll('input')],out=root.querySelector('[role=status]');
+function update(){let a=inputs.slice(0,3).map(i=>i.value.trim()),alarm=inputs[3].checked;
+if(a.some(x=>!/^(0|[1-9][0-9]?)$/.test(x))||a.reduce((s,x)=>s+Number(x),0)!==40){out.textContent=(alarm?'Stop. Unauthorised action. ':'')+'Enter three whole numbers totalling 40.';return}
+let [right,wrong,manual]=a.map(Number),n=right+wrong,rate=x=>(100*right/x).toFixed(2)+'%';
+out.textContent=(alarm?'Stop. Unauthorised action.':wrong>1?'Stop. Too many wrong suggestions.':!n?'No suggestions to assess.':'Within the trial threshold. Review manually.')+' Accuracy: '+(n?rate(n):'not measured')+'. Correct coverage: '+rate(40)+'. Manual referrals: '+manual+' of 40.'}
+root.oninput=update;root.querySelector('button').onclick=()=>{[30,2,8].forEach((n,i)=>inputs[i].value=n);inputs[3].checked=false;update()};update()})()</script><footer><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20for%20a%20workflow%20review">Request a workflow review</a> &middot; Opens email. Use fictional examples only.</footer></section></main></body></html>
