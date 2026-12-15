@@ -30,4 +30,24 @@ const [gap,size,room]=raw.map(Number),need=Math.ceil(gap/size),fit=Math.min(need
 out.textContent=gap===0?'No shortfall. No packs needed.':
 'Packs needed: '+need+'. Slots needed: '+need*size+'. Packs that fit towards this need: '+fit+' ('+units+' units). '+
 (fit<need?'Units still missing: '+(gap-units)+'. Extra slots needed for the full delivery: '+(need*size-room)+'.':'Shortfall covered. Surplus units: '+(units-gap)+'.')
+}})()</script><section id="count-gap"><h2>Is stock really missing, or did someone count after a delivery?</h2>
+<p>Compare the same part, unit and location at the same time. In a fictional workshop, a 09:00 report shows 14 chains. Four arrive and three leave before the shelf count. Seeing 14 on the shelf looks reassuring, but one chain needs checking.</p>
+<p>Use whole numbers from 0 to 999999. Include only physical movements after the report through the count. Skip reservations that stayed on the shelf. Assume no other movements.</p>
+<label>Recorded at the start<input id="start68" inputmode="numeric" value="14"></label>
+<label>Received<input id="received68" inputmode="numeric" value="4"></label>
+<label>Removed<input id="used68" inputmode="numeric" value="3"></label>
+<label>Counted at the end<input id="end68" inputmode="numeric" value="14"></label>
+<button type="button" id="check68">Compare the count</button> <button type="button" id="clear68">Clear figures</button>
+<p role="status" id="report68"></p>
+<details><summary>Check the arithmetic</summary><p>14 + 4 − 3 gives 15 expected. The count is 14. Recount, check the time on each note and look for a transfer before adjusting anything. A gap alone cannot tell you what happened.</p></details>
+<p>Figures stay here and do not update the reorder list. <a href="/uk-order-matcher#split-notes">Check a split receipt</a> before including it. <a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Stock%20count&amp;body=Please%20explain%20a%20trial%20using%20fictional%20stock%20movements.">Ask about a stock count trial</a>. Use fictional figures only.</p></section>
+<script>(()=>{const el=k=>document.getElementById(k+'68'),inputs=['start','received','used','end'].map(el),out=el('report')
+for(const x of inputs)x.addEventListener('input',()=>out.textContent='')
+el('clear').onclick=()=>{for(const x of inputs)x.value='';out.textContent=''}
+el('check').onclick=()=>{
+const row=inputs.map(i=>i.value.trim())
+if(row.some(x=>!/^(0|[1-9][0-9]{0,5})$/.test(x))){out.textContent='Enter four whole numbers from 0 to 999999 without extra leading zeros.';return}
+const [s,r,u,e]=row.map(Number),expected=s+r-u,d=e-expected
+if(expected<0){out.textContent='Removed more than was available. Check the starting report and any missing receipt.';return}
+out.textContent='Expected '+expected+'. '+(d===0?'Totals agree. Check the movement records separately.':Math.abs(d)+(d>0?' above':' below')+' expected. Recount before making any adjustment.')
 }})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20a%20parts%20workflow">Discuss a parts workflow</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss a parts workflow</details></footer></main></body></html>
