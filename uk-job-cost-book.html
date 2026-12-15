@@ -9,4 +9,25 @@ el('job').onsubmit=e=>{e.preventDefault();const a=nums.map(v=>/^\d{1,7}(\.\d{1,2
 el('reset').onclick=()=>{if(confirm('Erase all jobs?')){book.length=0;nums.forEach(v=>v.value='');render()}};
 el('undo').onclick=()=>{if(book.length)book.pop();render()};
 el('download').onclick=()=>{const a=document.createElement('a');a.download='job-review.csv';a.href=URL.createObjectURL(new Blob([[['Job',...fields,'Actual contribution'].join(','),...book.map((r,i)=>[i+1,...r.map(gb),gb(r[0]-r[4]-r[5]-r[6])].join(','))].join('\r\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};render()
-</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20about%20workshop%20cost%20automation">Ask about workshop cost automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask about workshop cost automation</details></footer><section><a href="/uk-repair-exceptions">Prioritise overdue repairs and investigate margin changes from your CSV</a></section></main></body></html>
+</script><section id="labour-bridge"><h2>Was a repair over budget because of time or hourly cost?</h2>
+<p>A fictional Cardiff workshop allowed two hours at £24 an hour. The repair took three hours at £22. A lower hourly cost still left the job £18 over its labour estimate.</p>
+<p>Try a different job. Enter whole hours from 0 to 999 and cost per hour from £0 to £999.99. Use comparable internal costs before overheads, excluding VAT. Use fictional figures only.</p>
+<label>Planned hours<input id="ph69" inputmode="numeric" value="2"></label>
+<label>Planned hourly cost (£)<input id="pr69" inputmode="decimal" value="24"></label>
+<label>Actual hours<input id="ah69" inputmode="numeric" value="3"></label>
+<label>Actual hourly cost (£)<input id="ar69" inputmode="decimal" value="22"></label>
+<button id="compare69" type="button">Explain the difference</button> <button id="clear69" type="button">Clear figures</button>
+<p role="status" id="result69"></p>
+<details><summary>How do the two changes fit together?</summary>
+<p>Start at £48. Counting three hours at the planned rate takes the estimate to £72, up £24. Using the actual rate for those three hours brings it down £6 to £66. Check the job sheet for unplanned work and compare the rates on the same basis. This breakdown does not establish the cause.</p></details>
+<p>The result stays on this page and leaves the job book unchanged. <a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Repair%20hours&amp;body=Please%20explain%20how%20a%20trial%20could%20compare%20fictional%20repair%20hours%20and%20rates.">Ask about a workshop cost trial</a>. Do not include wage records or customer details.</p></section>
+<script>(()=>{const get=k=>document.getElementById(k+'69'),a=['ph','pr','ah','ar'].map(get),o=get('result')
+for(const i of a)i.addEventListener('input',()=>o.textContent='')
+get('clear').onclick=()=>{for(const i of a)i.value='';o.textContent=''}
+get('compare').onclick=()=>{
+const v=a.map(i=>i.value.trim())
+if(v.some((s,i)=>!(i%2?/^(0|[1-9][0-9]{0,2})([.][0-9]{1,2})?$/:/^(0|[1-9][0-9]{0,2})$/).test(s))){o.textContent='Enter whole hours and hourly costs within the limits, without extra leading zeros.';return}
+const [p,r,h,c]=v.map((s,i)=>i%2?Math.round(Number(s)*100):Number(s))
+const money=n=>(n<0?'−':'')+'£'+(Math.abs(n)/100).toFixed(2)
+o.textContent='Planned '+money(p*r)+'. Actual '+money(h*c)+'. Time effect '+money((h-p)*r)+'. Rate effect '+money(h*(c-r))+'. Total change '+money(h*c-p*r)+'. Negative numbers reduce cost.'
+}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20about%20workshop%20cost%20automation">Ask about workshop cost automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask about workshop cost automation</details></footer><section><a href="/uk-repair-exceptions">Prioritise overdue repairs and investigate margin changes from your CSV</a></section></main></body></html>
