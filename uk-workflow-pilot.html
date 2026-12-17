@@ -6,6 +6,14 @@
 <section id="capacity"><h2>How many manual referrals can the team handle?</h2>
 <p>Keep weekly volume fixed. Move cases from checked suggestions to manual handling until either staff run out of referral time or the estimated weekly value drops to zero or below.</p>
 <output id="stress" aria-live="polite"></output>
+<details id="lost-cover"><summary>What if a reviewer loses part of a shift?</summary>
+<p>Use the same referrals and handling time as above. Subtract minutes you can no longer staff this week. This separate check leaves the weekly decision and its download unchanged.</p>
+<label for="lost-minutes">Unavailable referral minutes this week</label>
+<input type="number" id="lost-minutes" min="0" max="100000" step="1" required value="0">
+<output aria-live="polite" id="cover-result"></output>
+<p>In the Leeds example, losing 45 minutes leaves 105. That covers 17 complete referrals. Three still need an owner. The three spare minutes count towards the 15 extra minutes needed if work can be split.</p>
+<p>If a reviewer must handle each case in one sitting, check the actual rota for uninterrupted slots. Confirm cover before relying on the weekly estimate. <a href="#enquire">Ask about a manual fallback</a> by choosing Reduced reviewer cover. Use only a fictional case.</p>
+</details>
 <details><summary>Check the Leeds numbers</summary><p>150 available minutes cover 25 referrals at six minutes each. The 26th needs six extra minutes. At 25 referrals the team still releases 300 minutes, worth £90 before the £20 tool fee. Here, staffing is the tighter constraint.</p>
 <p>Try changing the fee to £90. At 25 referrals the value after the fee is exactly zero, so only 24 pass both tests. Restore the example to undo your changes.</p></details>
 <p>This assumes the same average handling times throughout. It excludes setup, training and overheads. Review all costs before making a decision. See the <a href="https://www.gov.uk/service-manual/measuring-success/measuring-cost-per-transaction">GOV.UK cost measurement guide</a> for a broader comparison.</p>
@@ -14,7 +22,15 @@
 <script>
 const rows=[['Weekly cases',100,1],['Manual referrals within that total',20,0],['Minutes per manual case',6,1],['Average minutes per reviewed suggestion',2,0],['Weekly minutes available for referrals',150,0],['Hourly staff cost (£)',18,0],['Weekly tool cost (£)',20,0]],get=id=>document.getElementById(id);
 const inputs=rows.map(([title,val,min])=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=title;i.type='number';i.min=min;i.max=100000;i.step=1;i.required=true;i.value=val;l.append(i);get('figures').append(l);return i});
-function run(){const [n,r,m,v,c,h,f]=inputs.map(i=>i.valueAsNumber),out=get('decision');if(inputs.some(i=>!i.validity.valid)||r>n){get('stress').textContent='Correct the inputs first.';out.textContent='Use whole values within the field limits. Referrals cannot exceed cases.';get('download').disabled=true;return}get('download').disabled=false;const time=n*m-r*m-(n-r)*v,net=time*h-f*60,why=[];const cap=Math.min(n,Math.floor(c/m)),unit=(m-v)*h,
+function coverCheck(){
+ const [total,ref,mins,,available]=inputs.map(x=>x.valueAsNumber);
+ const lost=get('lost-minutes'),result=get('cover-result');
+ if(inputs.some(x=>!x.validity.valid)||ref>total){result.textContent='Correct the weekly figures above.';return}
+ if(!lost.validity.valid||lost.valueAsNumber>available){result.textContent='Enter whole minutes from 0 to '+available+'.';return}
+ const left=available-lost.valueAsNumber, covered=Math.min(ref,Math.floor(left/mins)), gap=ref-covered;
+ result.textContent='Minutes left: '+left+'. Referrals covered by total time: '+covered+' of '+ref+'. '+(gap?'Referrals needing cover: '+gap+'. Minimum extra minutes: '+(ref*mins-left)+'.':'No shortfall in total minutes. Check shift timings separately.');
+}
+function run(){coverCheck();const [n,r,m,v,c,h,f]=inputs.map(i=>i.valueAsNumber),out=get('decision');if(inputs.some(i=>!i.validity.valid)||r>n){get('stress').textContent='Correct the inputs first.';out.textContent='Use whole values within the field limits. Referrals cannot exceed cases.';get('download').disabled=true;return}get('download').disabled=false;const time=n*m-r*m-(n-r)*v,net=time*h-f*60,why=[];const cap=Math.min(n,Math.floor(c/m)),unit=(m-v)*h,
  ceiling=unit>0?n-1-Math.floor(60*f/unit):-1,limit=Math.min(cap,ceiling);
 get('stress').textContent='Referral time covers '+cap+' of '+n+' cases. '+(limit<0?
  'No referral count gives a positive estimate at these rates.':
@@ -22,12 +38,12 @@ get('stress').textContent='Referral time covers '+cap+' of '+n+' cases. '+(limit
  'Room for '+(limit-r)+' more referrals within this volume.':
  'The current count exceeds that limit by '+(r-limit)+'.'))+' Human approval and fallback checks still apply.';
 if(!get('authorised').checked)why.push('confirm human approval');if(!get('stop').checked)why.push('verify the fallback and incident record');if(r*m>c)why.push('add '+(r*m-c)+' referral minutes');if(net<=0)why.push('review cost and time assumptions');out.textContent=(why.length?'Hold: '+why.join(', ')+'.':'Ready for another fictional trial only.')+'\nManual referrals: '+r*m+' minutes. Weekly minutes released: '+time+'. Estimated weekly value after tool cost: £'+(net/60).toFixed(2)+'.'}
-document.oninput=run;get('reset').onclick=()=>{inputs.forEach((i,k)=>i.value=rows[k][1]);get('stop').checked=get('authorised').checked=false;run()};get('download').onclick=()=>{run();if(get('download').disabled)return;const a=document.createElement('a');a.download='pilot-review.txt';a.href=URL.createObjectURL(new Blob([rows.map((r,i)=>r[0]+': '+inputs[i].value).join('\n')+'\nHuman approval: '+get('authorised').checked+'\nFallback: '+get('stop').checked+'\n'+get('decision').textContent+'\n'+get('stress').textContent],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};run()
+document.oninput=run;get('reset').onclick=()=>{get('lost-minutes').value='0';inputs.forEach((i,k)=>i.value=rows[k][1]);get('stop').checked=get('authorised').checked=false;run()};get('download').onclick=()=>{run();if(get('download').disabled)return;const a=document.createElement('a');a.download='pilot-review.txt';a.href=URL.createObjectURL(new Blob([rows.map((r,i)=>r[0]+': '+inputs[i].value).join('\n')+'\nHuman approval: '+get('authorised').checked+'\nFallback: '+get('stop').checked+'\n'+get('decision').textContent+'\n'+get('stress').textContent],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};run()
 </script><section><a href="/uk-appointment-planner">Plan salon appointments around a fixed break</a></section><section><a href="/uk-order-matcher">Compare orders, delivery notes and invoiced quantities</a></section><section><h2>Which invoices still need a decision?</h2><p>Separate open balances from disputed amounts before assigning follow-up work. <a href="/uk-invoice-triage">Try five fictional invoices</a> and check why only &pound;440 of &pound;805 falls into the past-date group.</p></section><section><h2>Which supplier is cheaper for the quantity you need?</h2><p>Compare whole packs, spare units and delivery costs on the same basis. <a href="/uk-pack-comparison">Try a fictional quote comparison</a> before specifying a purchasing workflow.</p></section><section><h2>Do the stock counts agree for each batch?</h2><p>A correct total can hide an error in a single batch. <a href="/uk-batch-check">Trace a stationery order</a> and identify the records to check before adjusting stock.</p></section><footer id="enquire"><section aria-labelledby="pilot-question" id="brief">
 <h2 id="pilot-question">What should a person check before a reply goes out?</h2>
 <p>Choose one fictional support issue and one test. Get a short trial brief you can use yourself or discuss with Shastra. The brief uses only these two selections. Your calculations above stay separate.</p>
 <label>Which case needs a decision?
-<select id="topic63" style="font:inherit;width:100%;padding:8px"><option value="">Choose a case</option><option>Missing delivery</option><option>Booking clash</option><option>Repeated request</option></select></label>
+<select id="topic63" style="font:inherit;width:100%;padding:8px"><option value="">Choose a case</option><option>Missing delivery</option><option>Booking clash</option><option>Repeated request</option><option>Reduced reviewer cover</option></select></label>
 <label>What do you want to measure?
 <select id="measure63" style="font:inherit;width:100%;padding:8px"><option value="">Choose a test</option><option>Review effort</option><option>Missed exceptions</option><option>Handover time</option></select></label>
 <p><button type="button" id="preview63">Prepare my trial brief</button> <button type="button" id="clear63">Clear brief</button></p>
@@ -38,7 +54,8 @@ document.oninput=run;get('reset').onclick=()=>{inputs.forEach((i,k)=>i.value=row
 (()=>{const $=id=>document.getElementById(id+'63'),a=$('topic'),b=$('measure'),note=$('note'),mail=$('mail');
 const cases=['Compare the dispatch note with the delivery record. Hold a replacement until the order lead checks the discrepancy.',
 'Compare both confirmations against the room diary. Ask the venue lead to choose before promising a change.',
-'Compare the case references and requested actions. Keep both open until the support lead confirms they concern the same issue.'];
+'Compare the case references and requested actions. Keep both open until the support lead confirms they concern the same issue.',
+'Use a fictional rota with one reviewer unexpectedly unavailable. Hold outstanding cases until a shift lead confirms who can check them before the deadline.'];
 const tests=['Time the human checks, including corrections, on the same fictional cases with and without a suggested reply.',
 'Mark the cases that should be referred in advance. Count how many of those cases were missed in a practice run.',
 'Record when a test case leaves the first desk and when the next person accepts it. Compare the longest waits.'];
