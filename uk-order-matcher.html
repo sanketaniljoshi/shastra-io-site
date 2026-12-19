@@ -61,4 +61,42 @@ for(const [i,row] of rows.entries()){
 }
 const gap=Number(qty)-total
 a.textContent='Units recorded: '+total+'. '+(gap>0?'Still missing: '+gap+'.':gap<0?'Excess: '+(-gap)+'. Check the order revision.':'Quantities agree. Check the supporting notes before closing the line.')
-}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20supplier%20exception%20checks">Discuss supplier exception checks</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss supplier exception checks</details></footer></main></body></html>
+}})()</script><section id="return-check"><h2>Can a delivery match still hide an unresolved return?</h2>
+<p>A workshop received twelve handles and sent three back. The original order, delivery and invoice all say twelve. Those records agree, but none tells you what happened to the return.</p>
+<p>Try five independent fictional cases. Each team expects a credit for every confirmed returned unit, with no replacements or other adjustments. Match the invoice reference and units with distinct credit notes. Count a copy only once. Flag missing evidence or any difference. A match here covers quantities only and never approves payment.</p>
+<details><summary>Test your return checks</summary>
+<div id="cases178"></div>
+<noscript>For invoice H14, three returned units and a credit for two leave one unit to investigate. Ask the supplier for evidence before closing the case.</noscript>
+<div id="actions178" hidden><button type="button">Score my checks</button> <button type="button">Start again</button></div>
+<div id="score178" role="status"></div>
+<p><a href="https://www.gov.uk/hmrc-internal-manuals/vat-trader-records/vatrec13010">HMRC background on credit notes</a>. This exercise excludes tax and price checks.</p>
+<p><a href="#enquire">Discuss a returns pilot</a>. In the email below, describe just the type of mismatch and roughly how often it occurs. Keep customer details and documents out. Your answers stay on this page.</p></details></section>
+<script>
+(()=>{
+ const cases=[
+ ['H14: three units returned. Note C1 credits two against H14.',1,'One unit is unexplained. Ask for the remaining credit or a reason for the difference.'],
+ ['F20: five units returned. Notes C2 and C3 credit two and three against F20.',0,'Two distinct notes cover five units on the right invoice.'],
+ ['M31: two units returned. C4 credits two against M13.',1,'The digits are reversed. Check the original reference before linking C4.'],
+ ['S12: six units returned. C5 credits three against S12. A second file is a copy of C5.',1,'The copy adds nothing. Look for a separate note covering the other three units.'],
+ ['B40: four units returned. C6 credits four against B40 and the same note was emailed twice.',0,'Count C6 once. All four returned units are covered.']
+ ];
+ const box=document.getElementById('cases178'),actions=document.getElementById('actions178'),out=document.getElementById('score178');
+ const inputs=cases.map(([q],i)=>{
+ const l=document.createElement('label'),s=document.createElement('select');
+ l.textContent=(i+1)+'. '+q+' ';
+ s.add(new Option('Choose a decision',''));s.add(new Option('Units match','0'));s.add(new Option('Investigate','1'));
+ s.style.cssText='width:100%;max-width:100%;font:inherit;padding:6px';l.style.display='block';l.append(s);box.append(l);return s});
+ box.onchange=()=>out.replaceChildren();
+ actions.firstElementChild.onclick=()=>{
+ const blank=inputs.find(x=>x.value==='');if(blank){out.textContent='Choose a decision for each case.';blank.focus();return}
+ let missed=0,extra=0;const list=document.createElement('ol');
+ cases.forEach(([,flag,why],i)=>{
+ const right=Number(inputs[i].value)===flag;
+ if(!right){if(flag)missed++;else extra++}
+ const li=document.createElement('li');li.textContent=(right?'Correct. ':'Review. ')+(flag?'Investigate. ':'Units match. ')+why;list.append(li)});
+ out.replaceChildren('Score '+(5-missed-extra)+'/5. Missed exceptions: '+missed+'. Unnecessary flags: '+extra+'.',list)};
+ actions.lastElementChild.onclick=()=>{inputs.forEach(x=>x.value='');out.replaceChildren();inputs[0].focus()};
+ actions.hidden=false
+})();
+</script>
+<footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20supplier%20exception%20checks">Discuss supplier exception checks</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss supplier exception checks</details></footer></main></body></html>
