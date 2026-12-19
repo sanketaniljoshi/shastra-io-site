@@ -39,7 +39,42 @@ get('stress').textContent='Referral time covers '+cap+' of '+n+' cases. '+(limit
  'The current count exceeds that limit by '+(r-limit)+'.'))+' Human approval and fallback checks still apply.';
 if(!get('authorised').checked)why.push('confirm human approval');if(!get('stop').checked)why.push('verify the fallback and incident record');if(r*m>c)why.push('add '+(r*m-c)+' referral minutes');if(net<=0)why.push('review cost and time assumptions');out.textContent=(why.length?'Hold: '+why.join(', ')+'.':'Ready for another fictional trial only.')+'\nManual referrals: '+r*m+' minutes. Weekly minutes released: '+time+'. Estimated weekly value after tool cost: £'+(net/60).toFixed(2)+'.'}
 document.oninput=run;get('reset').onclick=()=>{get('lost-minutes').value='0';inputs.forEach((i,k)=>i.value=rows[k][1]);get('stop').checked=get('authorised').checked=false;run()};get('download').onclick=()=>{run();if(get('download').disabled)return;const a=document.createElement('a');a.download='pilot-review.txt';a.href=URL.createObjectURL(new Blob([rows.map((r,i)=>r[0]+': '+inputs[i].value).join('\n')+'\nHuman approval: '+get('authorised').checked+'\nFallback: '+get('stop').checked+'\n'+get('decision').textContent+'\n'+get('stress').textContent],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};run()
-</script><section><a href="/uk-appointment-planner">Plan salon appointments around a fixed break</a></section><section><a href="/uk-order-matcher">Compare orders, delivery notes and invoiced quantities</a></section><section><h2>Which invoices still need a decision?</h2><p>Separate open balances from disputed amounts before assigning follow-up work. <a href="/uk-invoice-triage">Try five fictional invoices</a> and check why only &pound;440 of &pound;805 falls into the past-date group.</p></section><section><h2>Which supplier is cheaper for the quantity you need?</h2><p>Compare whole packs, spare units and delivery costs on the same basis. <a href="/uk-pack-comparison">Try a fictional quote comparison</a> before specifying a purchasing workflow.</p></section><section><h2>Do the stock counts agree for each batch?</h2><p>A correct total can hide an error in a single batch. <a href="/uk-batch-check">Trace a stationery order</a> and identify the records to check before adjusting stock.</p></section><section id="address-trial" aria-labelledby="case160">
+</script><section><a href="/uk-appointment-planner">Plan salon appointments around a fixed break</a></section><section><a href="/uk-order-matcher">Compare orders, delivery notes and invoiced quantities</a></section><section id="receipt-timing" aria-labelledby="cash174">
+<h2 id="cash174">What if a customer pays a week later?</h2>
+<p>A workshop has £600 available on Monday. It expects £900 on Tuesday and owes a supplier £800 on Friday. The fortnight ends with £700 either way, but a late receipt leaves a £200 gap on the first Friday.</p>
+<details><summary>Try your own two-week example</summary>
+<p>Use fictional whole pounds from 0 to 999,999. Assume one incoming amount, one outgoing amount each Friday and no other movements. No borrowing is assumed. The figures stay on this page.</p>
+<fieldset id="fig174"><legend>Example amounts in pounds</legend>
+<label>Opening cash <input inputmode="numeric" value="600" autocomplete="off"></label>
+<label>Expected Tuesday receipt <input inputmode="numeric" value="900" autocomplete="off"></label>
+<label>First Friday payment <input inputmode="numeric" value="800" autocomplete="off"></label>
+<label>Second Friday payment <input inputmode="numeric" value="0" autocomplete="off"></label>
+</fieldset>
+<noscript>Use the worked example above. Subtract the first payment from opening cash to see the delayed first Friday balance.</noscript>
+<div id="actions174" hidden><button type="button">Compare balances</button> <button type="button">Restore example</button></div>
+<div id="answer174" role="status" aria-live="polite"></div>
+<p>Check the expected receipt date and actual payment commitments before relying on any example. <a href="https://www.business.gov.uk/support/funding-for-business/preparing-for-funding-applications/">UK guidance on cash flow forecasts</a>.</p>
+<p>Need a repeatable check for delayed receipts? <a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Receipt%20timing%20pilot&amp;body=Please%20send%20a%20fictional%20weekly%20receipt%20timing%20exercise%20for%20our%20team.">Ask about a receipt timing pilot</a>. For webmail, write to sanket@hridtech.com with subject <strong>[UKLabWORKFLOW01] Receipt timing pilot</strong>. No figures are copied. Leave out records and customer details. Hridtech Private Limited in India uses your message to reply. <a href="/privacy">Privacy</a></p>
+</details></section>
+<script>
+(()=>{
+ const f=document.getElementById('fig174'),xs=[...f.querySelectorAll('input')],buttons=document.getElementById('actions174'),out=document.getElementById('answer174');
+ const money=n=>n.toLocaleString('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0,minimumFractionDigits:0});
+ f.addEventListener('input',()=>out.replaceChildren());
+ function run(){
+ const bad=xs.find(x=>!/^[0-9]{1,6}$/.test(x.value));
+ if(bad){out.textContent='Enter whole pounds from 0 to 999,999 in each box.';bad.focus();return}
+ const [start,income,one,two]=xs.map(x=>Number(x.value)),early=start+income-one,late=start-one,end=early-two;
+ out.replaceChildren();
+ for(const [label,first] of [['On time',early],['One week later',late]]){
+ const p=document.createElement('p'),gap=Math.max(0,-first,-end);
+ p.textContent=label+': first Friday '+money(first)+', second Friday '+money(end)+'. '+(gap?'Largest shortfall '+money(gap)+(first<0?' starting in week one.':' starting in week two.'):'No shortfall in this example.');
+ out.append(p)}
+ }
+ buttons.hidden=false;buttons.firstElementChild.onclick=run;buttons.lastElementChild.onclick=()=>{xs.forEach(x=>x.value=x.defaultValue);run()};run()
+})();
+</script>
+<section><h2>Which invoices still need a decision?</h2><p>Separate open balances from disputed amounts before assigning follow-up work. <a href="/uk-invoice-triage">Try five fictional invoices</a> and check why only &pound;440 of &pound;805 falls into the past-date group.</p></section><section><h2>Which supplier is cheaper for the quantity you need?</h2><p>Compare whole packs, spare units and delivery costs on the same basis. <a href="/uk-pack-comparison">Try a fictional quote comparison</a> before specifying a purchasing workflow.</p></section><section><h2>Do the stock counts agree for each batch?</h2><p>A correct total can hide an error in a single batch. <a href="/uk-batch-check">Trace a stationery order</a> and identify the records to check before adjusting stock.</p></section><section id="address-trial" aria-labelledby="case160">
 <h2 id="case160">Which repeat requests need a separate check?</h2>
 <p>Practise with ten fictional requests for replacement parcels. The first place is on the open case. The second appears in a later message. Tick each pair where the delivery location changed. A tick asks a person to review the case. It never changes a delivery.</p>
 <fieldset><legend>Flag changes to the delivery location</legend><ol><li><label><input type="checkbox" value="1"> Alder Lane → Alder Lane</label><span></span></li><li><label><input type="checkbox" value="2"> Brass Street → Brass Square</label><span></span></li><li><label><input type="checkbox" value="3"> Cotton Way → Cotton Way</label><span></span></li><li><label><input type="checkbox" value="4"> Daisy Mews → Daisy Mews</label><span></span></li><li><label><input type="checkbox" value="5"> Ember Hall → Ember Hall</label><span></span></li><li><label><input type="checkbox" value="6"> Fern Close → Fern Court</label><span></span></li><li><label><input type="checkbox" value="7"> Grove Mill → Grove Mill</label><span></span></li><li><label><input type="checkbox" value="8"> Hazel Yard → Hazel Yard</label><span></span></li><li><label><input type="checkbox" value="9"> Ivy Place → Ivy Place</label><span></span></li><li><label><input type="checkbox" value="10"> Juniper Row → Juniper Road</label><span></span></li></ol></fieldset>
