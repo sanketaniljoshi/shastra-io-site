@@ -7,7 +7,16 @@ INV3|2026-12-20|120|0|open
 INV4|2026-12-05|250|100|disputed
 INV5|2026-11-30|80|80|open</textarea></label>
 <button id="go">Prepare review</button> <button id="reset">Clear</button>
-<output aria-live="polite"></output></section>
+<output aria-live="polite"></output><details id="split-export"><summary>Why does my export show the same invoice twice?</summary>
+<p>Check whether each row is a line item or a whole invoice. Changing a reference to get past the duplicate warning can hide a repeated payment.</p>
+<p><strong>Try this fictional repair shop example.</strong> LAB8 has £120 for labour and £80 for parts. The invoice total is £200. The export shows the same £30 receipt beside both lines. What is still open?</p>
+<details><summary>Check the balance and try one row</summary>
+<p>Check the original invoice and receipt record first. Here there is one payment, so £200 minus £30 leaves £170. Deducting £30 twice would give £140. If you cannot tell whether the receipts are distinct, set the invoice aside for review.</p>
+<p>In a fresh tab, set the review date to 15 December 2026 and replace the example rows with just this one. The agreed due date is 9 December.</p>
+<code style="overflow-wrap:anywhere">LAB8|2026-12-09|200|30|open</code>
+<p>Choose Prepare review. Look for £170 past the agreed date.</p></details>
+<p>See <a href="https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include">GOV.UK on invoice numbers, charges and totals</a>.</p>
+<p><a href="#enquire">Ask about checking line items before import</a>. For example, “Our weekly export has about 60 lines for 25 invoices. Can we flag repeated receipts for a person to check?” Use invented figures only. Send no files, customer details or real references.</p></details></section>
 <section><h2>Why is only £440 in the past-date group?</h2><p>INV1 has £440 remaining. INV2 is due on the review date, INV3 later. INV4 has £150 under dispute. Keep that separate for a human decision. INV5 is settled. The full unpaid balance is £805, including the dispute.</p>
 <p>Check the source invoice and payment allocation before taking action. This comparison uses dates you enter. It does not calculate statutory dates, determine liability, charge interest, contact anyone or change your books. See <a href="https://www.gov.uk/invoicing-and-taking-payment-from-customers/invoices-what-they-must-include">GOV.UK invoice guidance</a>.</p>
 <h3>Want this adapted to a workflow?</h3><p>Describe an invented example, typical row count and how you flag disputes. Do not attach real exports.</p></section>
