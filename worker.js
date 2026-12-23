@@ -14,6 +14,14 @@ export default {
       url.hostname = "shastra.io";
       return Response.redirect(url.toString(), 301);
     }
-    return env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    // Keep HTML intact, including for clients where Web Analytics is injected.
+    if (!/^text\/html(?:\s*;|$)/i.test(asset.headers.get("Content-Type") || "")) return asset;
+    const response = new Response(asset.body, asset);
+    const cache = response.headers.get("Cache-Control") || "";
+    if (!cache.split(",").some(v => v.trim().toLowerCase() === "no-transform")) {
+      response.headers.append("Cache-Control", "no-transform");
+    }
+    return response;
   },
 };

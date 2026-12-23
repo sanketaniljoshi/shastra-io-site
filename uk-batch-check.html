@@ -1,0 +1,50 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Can you account for every unit in a delivery batch? | Shastra</title><meta name="description" content="Trace a fictional delivery from receipt to dispatch. Check stock, group dispatch notes by destination and spot unexplained differences before review."><link rel="canonical" href="https://shastra.io/uk-batch-check"><meta property="og:title" content="Can you account for every unit in a delivery batch?"><meta property="og:description" content="Trace a fictional delivery from receipt to dispatch. Check stock, group dispatch notes by destination and spot unexplained differences before review."><meta property="og:url" content="https://shastra.io/uk-batch-check"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Can you account for every unit in a delivery batch?", "description": "Trace a fictional delivery from receipt to dispatch. Check stock, group dispatch notes by destination and spot unexplained differences before review.", "inLanguage": "en-GB", "provider": {"@type": "Organization", "name": "Shastra"}, "url": "https://shastra.io/uk-batch-check"}</script><style>:root{--ink:#145552}*{box-sizing:border-box}body{margin:0;color:#122a38;background:#f6f5f0;font:18px/1.6 system-ui;overflow-wrap:anywhere}main{max-width:890px;margin:auto;padding:24px 4% 70px}header{display:flex;justify-content:space-between;font-weight:750;border-top:6px solid var(--ink);padding:16px 0}h1{font: bold clamp(36px,5vw,62px)/1.08 Georgia;letter-spacing:-.035em;margin:32px 0 16px}h2{line-height:1.2;font-size:1.4em}h3{line-height:1.3}section,footer{background:white;border:1px solid #d6dedc;padding:clamp(16px,3vw,30px);margin:22px 0;border-radius:12px}a,summary{color:var(--ink);font-weight:650;cursor:pointer;text-decoration:underline}summary{padding:8px 0}label{display:block;padding:6px 0}button,select,input,textarea{max-width:100%;font:inherit}select,input:not([type=radio]):not([type=checkbox]),textarea{width:100%;padding:8px;border:1px solid #608185;border-radius:4px}button{background:var(--ink);color:white;border:0;border-radius:6px;padding:10px 15px;cursor:pointer;margin:6px 0}button:focus-visible,a:focus-visible{outline:3px solid #e86b13}nav{display:flex;gap:18px;flex-wrap:wrap}fieldset{min-width:0;border:1px solid #cdd9db;margin:18px 0}legend{font-weight:bold}output,[role=status]{display:block;white-space:pre-line;font-weight:600}small{font-size:15px}footer{border-top:4px solid var(--ink)}@media print{body{font-size:11pt;background:white}button,nav{display:none}section{break-inside:avoid}main{padding:0}}fieldset{min-width:0;margin:1em 0}output{margin-top:1em}output:not(:empty){padding:1em;border-left:4px solid var(--ink);background:#eef5f4}legend{font-weight:bold}</style></head><body><main><header><a href="/">Shastra</a><span>UK</span></header><h1>Can you account for every unit in a delivery batch?</h1><nav aria-label="Batch exercise"><a href="#check">Check a batch</a><a href="#example">Work through it</a><a href="#enquire">Discuss your workflow</a></nav>
+<p>A Bristol stationery wholesaler received 120 notebooks from one supplier. Two branches received some of them. The stockroom has counted what remains. Can the team explain the whole delivery?</p>
+<section id="check"><h2>Reconcile one batch</h2><p>Use fictional codes only. Entries stay in this page and are never added to the email link. Use the same unit throughout and figures from the same stocktake. Start at zero opening stock. This exercise excludes returns and transfers back in.</p>
+<label>Supplier code<input id="supplier" value="SUP-3" autocomplete="off"></label>
+<label>Batch code<input id="lot" value="BK-42" autocomplete="off"></label>
+<label>Units received<input id="received" value="120" inputmode="numeric" autocomplete="off"></label>
+<label>Units still in stock, including any on hold<input id="stock" value="34" inputmode="numeric" autocomplete="off"></label>
+<label>Units written off and physically removed<input id="loss" value="3" inputmode="numeric" autocomplete="off"></label>
+<p id="guide">One line per dispatch note. Enter note code | batch code | branch code | units. Include up to 50 rows, even if the file includes other batches. Leave empty if nothing was dispatched. Codes use 1–20 letters A–Z, digits or hyphens and ignore case. Quantities are whole units up to 999,999. Only stock and write-offs may be zero.</p>
+<label>Dispatch notes<textarea id="notes" rows="5" aria-describedby="guide" autocomplete="off" spellcheck="false">D1|BK-42|NORTH|30
+D2|BK-42|WEST|40
+D3|BK-42|NORTH|12
+D4|BK-43|WEST|1</textarea></label>
+<button id="run">Check this batch</button> <button id="reset">Restore example</button> <button id="clear">Clear all</button>
+<output id="result" aria-live="polite" tabindex="-1"></output><noscript>Enable JavaScript for the calculation or use the worked example below.</noscript></section>
+<section id="example"><h2>Why does counting all four notes hide a problem?</h2>
+<p>North has 30 + 12 = 42 units. West has 40 from BK-42. The other notebook on D4 came from BK-43. Include it by mistake and the figures appear to balance.</p>
+<p>For BK-42, add 82 dispatched, 34 still in stock and 3 removed. That accounts for 119 of 120. Check the original notes and recount the shelf. A difference alone cannot tell you where the unit went. Try a count of 35 to see the totals agree, then duplicate a dispatch note to see why a repeated reference needs checking.</p>
+<p>For context, the <a href="https://www.food.gov.uk/sites/default/files/media/document/Quick-reference-guide-Food-traceability-withdrawals-and-recalls.pdf#page=4">Food Standards Agency guide to tracing batches</a> describes linking suppliers and business customers. This stationery exercise uses that record-keeping idea only. It is unsuitable for food safety decisions, recalls or compliance checks.</p></section>
+<script>
+(()=>{
+const e=id=>document.getElementById(id),out=e('result'),inputs=[...document.querySelectorAll('#check input,#check textarea')];
+function show(s){out.textContent=s;out.focus()}
+function code(v){return /^[a-z0-9-]{1,20}$/i.test(v)&&/[a-z0-9]/i.test(v)}
+function units(v,zero=false){return /^[1-9]\d{0,5}$/.test(v)||(zero&&v==='0')}
+function invalidate(){out.textContent=''}
+for(const ev of ['input','change','pageshow'])window.addEventListener(ev,invalidate)
+for(const id of ['reset','clear']) e(id).onclick=()=>{invalidate();inputs.forEach(i=>i.value=id==='reset'?i.defaultValue:'');inputs[0].focus()}
+e('run').onclick=()=>{
+const [supplier,batch,received,stock,loss,raw]=inputs.map(i=>i.value.trim())
+if(!code(supplier)||!code(batch))return show('Check the supplier and batch codes. Each needs at least one letter or digit.')
+if(!units(received)||!units(stock,true)||!units(loss,true))return show('Check quantities. Enter 1 to 999,999 units received. Stock and write-offs can also be zero.')
+const rows=raw?raw.split('\n'):[], seen=new Set(), dest=new Map()
+let sent=0,other=0
+if(rows.length>50)return show('Use at most 50 dispatch lines. Do not split a batch across separate checks.')
+for(const [i,line] of rows.entries()){
+const cols=line.split('|').map(v=>v.trim()),[id,lot,to,q]=cols
+if(cols.length!==4||![id,lot,to].every(code)||!units(q))return show('Check line '+(i+1)+'. Use three valid codes and one positive whole quantity separated by vertical bars.')
+if(seen.has(id.toUpperCase()))return show('Repeated note on line '+(i+1)+'. Check the original document before counting it.')
+seen.add(id.toUpperCase())
+if(lot.toUpperCase()!==batch.toUpperCase()){other++;continue}
+const k=to.toUpperCase(),entry=dest.get(k)||{total:0,notes:[]}
+entry.total+=Number(q);entry.notes.push(id.toUpperCase());dest.set(k,entry);sent+=Number(q)
+}
+const sum=sent+Number(stock)+Number(loss),gap=Number(received)-sum
+show([gap>0?gap+(gap===1?' unit':' units')+' unaccounted for. Check missing notes and recount stock.':gap<0?'Recorded units exceed receipts by '+(-gap)+'. Check for double counting or mixed batches.':'Totals agree. Verify the physical count and original documents before signing off.',supplier.toUpperCase()+' / '+batch.toUpperCase(),...Array.from(dest,([name,t])=>name+' · '+t.total+' units ('+t.notes.join(', ')+')'),'Dispatched '+sent+' + stock '+stock+' + removed '+loss+' = '+sum+' of '+received,'Other batch lines excluded: '+other,...(dest.size?[]:['No matching dispatch notes. Confirm the batch code and check whether any goods left.'])].join('\n'))
+}
+})()
+</script><footer id="enquire"><h2>Need this check in your dispatch process?</h2><p>Describe your weekly dispatch volume, how you identify batches and who checks differences. For example, “Our stock sheet has one row per batch but notes can span multiple batches. Can we highlight mismatches for our supervisor?” Use invented examples only. Leave out names, files and real records.</p>
+<a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Batch%20reconciliation%20enquiry">Ask Shastra about batch reconciliation</a><p>Opens an email draft with the subject only. Nothing is sent automatically.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Batch reconciliation enquiry</details></footer></main></body></html>
