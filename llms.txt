@@ -60,7 +60,7 @@
 
 ## Shastra Assure UK: AI Policy Pack
 
-- For UK companies, self-serve: answer questions about how staff use AI, see the risks free, and pay GBP 99 plus VAT once for the whole company. Includes a filled-in AI use policy as a Word file, a one-page risk check, a rules card, and online staff training with a test and a record: https://shastra.io/ai-policy-pack
+- For UK companies, self-serve: answer questions about how staff use AI, see the risks free, and pay GBP 99 once for the whole company (businesses only, no UK VAT added). Includes a filled-in AI use policy as a Word file, a one-page risk check, a rules card, and online staff training with a test and a record: https://shastra.io/ai-policy-pack
 - No calls, no interviews, no retainer. The result is worked out by fixed rules in the browser. Answers are not sent to Shastra.
 - Not legal advice, not ISO/IEC 42001 certification, not an EU AI Act conformity assessment.
 - [Free AI policy template for UK companies](https://shastra.io/ai-policy-template-uk)
