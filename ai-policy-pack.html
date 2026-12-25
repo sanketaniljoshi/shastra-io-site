@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap">
 <style>
 /* Same look as shastra.io: deep sea ground, sky, white, signal pink, Hanken Grotesk. Documents are white paper. */
-:root{color-scheme:dark;--bg:#0a2540;--panel:#10325a;--panel2:#153d6b;--line:#24507f;--ink:#fff;--muted:#b9cde3;--sky:#8fd3ff;--pink:#ff5c8a;--ok:#7fe0b0;--mid:#ffd27a;--hi:#fad4df;--me:#ffe8ba;--lo:#d5f2e3}
+:root{color-scheme:dark;--bg:#071B30;--panel:#103049;--panel2:#153d6b;--line:#34617A;--ink:#fff;--muted:#b9cde3;--sky:#67F1D3;--pink:#ff5c8a;--ok:#7fe0b0;--mid:#ffd27a;--hi:#fad4df;--me:#ffe8ba;--lo:#d5f2e3}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px}
@@ -36,7 +36,7 @@ p{margin:0 0 12px}
 .lede{color:var(--muted);font-size:18px;max-width:62ch}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--pink);color:#1a0610;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--pink);color:#071B30;font-family:inherit;font-size:16px;font-weight:700;line-height:1.2;text-decoration:none;border:0;cursor:pointer;text-align:center}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -46,21 +46,34 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:16p
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px max(5vw,16px)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .paper{background:#fff;color:#14222f;border-radius:10px;padding:clamp(18px,3.4vw,44px);font-size:15px;line-height:1.5}
-.paper h1{font:400 clamp(23px,2.6vw,30px)/1.15 Georgia,serif;color:#0a2540;margin:0 0 8px}
-.paper h2{font:400 21px/1.2 Georgia,serif;color:#0a2540;margin:24px 0 8px}
+.paper h1{font:400 clamp(23px,2.6vw,30px)/1.15 Georgia,serif;color:#071B30;margin:0 0 8px}
+.paper h2{font:400 21px/1.2 Georgia,serif;color:#071B30;margin:24px 0 8px}
 .paper p,.paper ul,.paper ol{margin:0 0 10px}.paper ul,.paper ol{padding-left:22px}.paper li{margin:0 0 4px}.paper a{color:#1a5a99}
 .paper table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 14px}
-.paper th{background:#0a2540;color:#fff;text-align:left;font-weight:600}
+.paper th{background:#071B30;color:#fff;text-align:left;font-weight:600}
 .paper td,.paper th{border:1px solid #d5dde6;padding:7px 9px;vertical-align:top}
 .paper .hi{background:var(--hi);font-weight:700}.paper .me{background:var(--me);font-weight:700}.paper .lo{background:var(--lo);font-weight:700}
 @media(max-width:640px){.paper .stack thead{display:none}.paper .stack tr{display:block;border:1px solid #d5dde6;margin:0 0 10px;border-radius:8px;overflow:hidden}.paper .stack td{display:block;border:0;border-bottom:1px solid #eef2f6;padding:7px 10px}.paper .stack td::before{content:attr(data-l);display:block;font-size:13px;color:#566473;font-weight:400}.paper .stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{body{background:#fff}.pre,header.top,footer,.noprint{display:none!important}.band{padding:0}.paper{padding:0;font-size:12px}}
 </style>
-</head>
+<style>header{background:#071B30!important;color:#F2F8FF!important;align-items:center;flex-wrap:wrap;border-color:#39E6BF!important}
+header a,header nav a,header .logo{color:#F2F8FF!important}
+header a:hover,header nav a:hover,header .logo span{color:#39E6BF!important}
+header .mint-mark{display:block!important;width:clamp(143px,21vw,211px)!important;max-width:100%;height:auto!important;margin:0!important}
+header a:has(.mint-mark){display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;text-decoration:none}
+header .container{flex-wrap:wrap;row-gap:10px}
+header nav{flex-wrap:wrap}
+header nav a.cta{background:#39E6BF!important;color:#071B30!important}
+header a:focus-visible{outline:3px solid #39E6BF;outline-offset:3px}
+main>header{padding:14px 16px;gap:8px;border:0;border-bottom:3px solid #39E6BF;border-radius:8px}
+@media(max-width:1050px){header nav{gap:14px}}
+@media(max-width:600px){header .container{gap:8px;padding-block:12px}header nav a.cta{padding:8px 10px;font-size:13px}header nav{gap:7px}header .mint-mark{width:143px!important}}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.contact,.featured-offer,footer,.dark,.band-dark,.cta-band,.event-card,.agenda,.hero-card,.result,.intent-card,.deliverables,.price-box,.final,.button{--amber:#39E6BF}
+body .btn:not(.secondary){--pink:#39E6BF} nav a.cta:focus-visible{outline-offset:4px}</style></head>
 <body>
 <div class="pre" id="pre" hidden></div>
-<header class="top noprint"><a class="logo" href="#start" id="home">Shastra <span>Assure</span></a><span class="note" style="margin:0" id="topnote">AI Policy Pack</span></header>
+<header class="top noprint"><a class="logo" href="#start" id="home"><img class="mint-mark" width="894" height="160" src="/assets/altitude.svg" alt="Shastra AI"><span>Assure</span></a><span class="note" style="margin:0" id="topnote">AI Policy Pack</span></header>
 
 <main>
 <!-- ============ START ============ -->
@@ -183,7 +196,7 @@ input[type=text],select{width:100%;min-height:48px;border-radius:10px;border:1px
 .ans{margin:10px 0 0;font-size:15px}.good{color:var(--ok)}.bad{color:#ff9db8}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer}.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pink);flex:none}.opt:has(input:checked){border-color:var(--sky);background:var(--panel2)}
 .mail span[role=button]{border-bottom:2px dotted #1a5a99;cursor:pointer;padding:2px 1px}.mail .hit{background:var(--lo);border-bottom-color:#1c8a57}.mail .miss{background:var(--hi)}
-.record{border:10px solid #0a2540;text-align:center}.record h1{font-size:30px}
+.record{border:10px solid #071B30;text-align:center}.record h1{font-size:30px}
 @media(max-width:700px){.cols,.flow{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="band"><div class="slim"><div class="tbar noprint" aria-hidden="true"><i id="tprog" style="width:0"></i></div><div id="lesson" tabindex="-1" style="outline:0"></div></div></div>

@@ -1,6 +1,1 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shastra favicon">
-  <title>Shastra — favicon</title>
-  <rect width="64" height="64" rx="10" fill="#0E1726"/>
-  <text x="14" y="50" font-family="'Fraunces',Georgia,serif" font-style="italic" font-weight="400" font-size="50" letter-spacing="-2" fill="#F7F3EA">s</text>
-  <circle cx="47" cy="44" r="5" fill="#B8862F"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><title>Shastra AI</title><rect x="0" y="0" width="160" height="160" rx="37" fill="#071B30"/><g transform="translate(30 30) scale(1)"><path fill="#F2F8FF" d="M0 100 L43 0 H57 L100 100 H82 L50 23 L18 100Z"/><circle fill="#39E6BF" cx="50" cy="82" r="10"/></g></svg>

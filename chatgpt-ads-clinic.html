@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap"></noscript>
 <style>
-  :root { --ink:#0E1726; --cream:#F7F3EA; --amber:#B8862F; --grey:#5A6072; --light-grey:#E2DED2; --white:#fff; }
+  :root { --ink:#071B30; --cream:#F2F8FF; --amber:#006954; --grey:#5A6072; --light-grey:#D4E3EE; --white:#fff; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html { scroll-behavior:smooth; }
   body { font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--cream); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; }
@@ -65,7 +65,7 @@
   .lead { font-size:clamp(18px,2vw,22px); color:var(--grey); max-width:760px; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
   .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:14px 20px; border:1px solid var(--ink); border-radius:4px; text-decoration:none; font:inherit; font-weight:600; cursor:pointer; background:var(--ink); color:var(--cream); }
-  .button:hover { background:#1a253c; }
+  .button:hover { background:#103955; }
   .button.secondary { background:transparent; color:var(--ink); }
   .button.secondary:hover { color:var(--amber); border-color:var(--amber); }
   .micro { font-size:13px; color:var(--grey); margin-top:15px; }
@@ -85,7 +85,7 @@
   .agenda-list { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
   .agenda-list div { border-top:2px solid var(--amber); padding-top:18px; color:rgba(247,243,234,.72); }
   .agenda-list strong { display:block; color:var(--cream); margin-bottom:7px; }
-  .register { background:#EEE7D8; }
+  .register { background:#DEF4F0; }
   .register-grid { display:grid; grid-template-columns:.78fr 1.22fr; gap:48px; align-items:start; }
   .form-card { background:var(--cream); border:1px solid var(--light-grey); border-radius:6px; padding:34px; }
   .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
@@ -119,12 +119,25 @@
     .foot-links { justify-content:flex-start; margin-top:18px; }
   }
 </style>
-</head>
+<style>header{background:#071B30!important;color:#F2F8FF!important;align-items:center;flex-wrap:wrap;border-color:#39E6BF!important}
+header a,header nav a,header .logo{color:#F2F8FF!important}
+header a:hover,header nav a:hover,header .logo span{color:#39E6BF!important}
+header .mint-mark{display:block!important;width:clamp(143px,21vw,211px)!important;max-width:100%;height:auto!important;margin:0!important}
+header a:has(.mint-mark){display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px;text-decoration:none}
+header .container{flex-wrap:wrap;row-gap:10px}
+header nav{flex-wrap:wrap}
+header nav a.cta{background:#39E6BF!important;color:#071B30!important}
+header a:focus-visible{outline:3px solid #39E6BF;outline-offset:3px}
+main>header{padding:14px 16px;gap:8px;border:0;border-bottom:3px solid #39E6BF;border-radius:8px}
+@media(max-width:1050px){header nav{gap:14px}}
+@media(max-width:600px){header .container{gap:8px;padding-block:12px}header nav a.cta{padding:8px 10px;font-size:13px}header nav{gap:7px}header .mint-mark{width:143px!important}}
+@media print{header{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.contact,.featured-offer,footer,.dark,.band-dark,.cta-band,.event-card,.agenda,.hero-card,.result,.intent-card,.deliverables,.price-box,.final,.button{--amber:#39E6BF}
+body .btn:not(.secondary){--pink:#39E6BF} nav a.cta:focus-visible{outline-offset:4px}</style><meta property="og:image" content="https://shastra.io/assets/shastra-ai.png"></head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="container">
-    <a href="/" class="logo" aria-label="Shastra AI home"><svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><line x1="8" y1="14" x2="312" y2="14" stroke="#B8862F" stroke-width="1" stroke-dasharray="2,4"/><circle cx="8" cy="14" r="3.5" fill="#B8862F"/><circle cx="84" cy="14" r="2.2" fill="#B8862F"/><circle cx="160" cy="14" r="2.2" fill="#B8862F"/><circle cx="236" cy="14" r="2.2" fill="#B8862F"/><circle cx="312" cy="14" r="3.5" fill="#B8862F"/><text x="4" y="92" font-family="'Fraunces',Georgia,serif" font-style="italic" font-weight="400" font-size="68" letter-spacing="-2" fill="#0E1726">shastra</text></svg></a>
+    <a href="/" class="logo" aria-label="Shastra AI home"><img class="mint-mark" width="894" height="160" src="/assets/altitude.svg" alt="Shastra AI"></a>
     <nav aria-label="Primary navigation"><a class="desktop-only" href="/chatgpt-ads">Paid readiness sprint</a><a class="desktop-only" href="#agenda">Agenda</a><a class="cta" href="#request-seat">Request a seat</a></nav>
   </div>
 </header>
