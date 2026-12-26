@@ -65,3 +65,6 @@
 - Not legal advice, not ISO/IEC 42001 certification, not an EU AI Act conformity assessment.
 - [Free AI policy template for UK companies](https://shastra.io/ai-policy-template-uk)
 - [Can staff put customer data into ChatGPT? The UK rules](https://shastra.io/chatgpt-customer-data-uk)
+
+## UK supplier checks
+- [How to check for missing supplier credits and rebates after payment](https://shastra.io/uk-supplier-credit-check)
