@@ -78,4 +78,20 @@ const found=[]
 values.forEach((v,i)=>{if(v===wanted)found.push('Line '+(i+1))
 for(let j=i+1;j<values.length;j++)if(v+values[j]===wanted)found.push('Lines '+(i+1)+' and '+(j+1))})
 status.textContent=[found.length>1?'Ambiguous. '+found.length+' possible matches.':found.length?'One possible match.':'No single or pair matches.',...found,'Check references before allocating anything.'].join('\n')
-}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20for%20invoice%20review%20automation">Ask for invoice review automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask for invoice review automation</details></footer></main></body></html>
+}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20for%20invoice%20review%20automation">Ask for invoice review automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask for invoice review automation</details></footer></main><script>
+// Preserve only public campaign codes on the review link. No storage or background requests.
+(() => {
+ const keys=['utm_source','utm_medium','utm_campaign'];
+ const q=new URLSearchParams(location.search);
+ const allowed=[["youtube", "community", "uk_invoice_decisions"]];
+ const match=allowed.find(row=>keys.every((key,i)=>q.getAll(key).length===1 && q.get(key)===row[i]));
+ if(!match)return;
+ const dest='https://courpro.co.uk/shastra-workflow-enquiry';
+ const url=new URL(dest);
+ keys.forEach((key,i)=>url.searchParams.set(key,match[i]));
+ url.hash='request';
+ for(const a of document.querySelectorAll('a[href]')){
+  if(a.href===dest || a.href===dest+'#request')a.href=url.href;
+ }
+})();
+</script></body></html>

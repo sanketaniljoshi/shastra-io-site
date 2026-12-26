@@ -43,4 +43,20 @@ if(v.some((s,i)=>!(i%2?/^(0|[1-9][0-9]{0,2})([.][0-9]{1,2})?$/:/^(0|[1-9][0-9]{0
 const [p,r,h,c]=v.map((s,i)=>i%2?Math.round(Number(s)*100):Number(s))
 const money=n=>(n<0?'−':'')+'£'+(Math.abs(n)/100).toFixed(2)
 o.textContent='Planned '+money(p*r)+'. Actual '+money(h*c)+'. Time effect '+money((h-p)*r)+'. Rate effect '+money(h*(c-r))+'. Total change '+money(h*c-p*r)+'. Negative numbers reduce cost.'
-}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20about%20workshop%20cost%20automation">Ask about workshop cost automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask about workshop cost automation</details></footer><section><a href="/uk-repair-exceptions">Prioritise overdue repairs and investigate margin changes from your CSV</a></section></main></body></html>
+}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Ask%20about%20workshop%20cost%20automation">Ask about workshop cost automation</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Ask about workshop cost automation</details></footer><section><a href="/uk-repair-exceptions">Prioritise overdue repairs and investigate margin changes from your CSV</a></section></main><script>
+// Preserve only public campaign codes on the review link. No storage or background requests.
+(() => {
+ const keys=['utm_source','utm_medium','utm_campaign'];
+ const q=new URLSearchParams(location.search);
+ const allowed=[["facebook", "group", "garage_trade_hub"], ["linkedin", "organic", "uk_repair_margin"], ["linkedin", "document", "job_cost"]];
+ const match=allowed.find(row=>keys.every((key,i)=>q.getAll(key).length===1 && q.get(key)===row[i]));
+ if(!match)return;
+ const dest='https://courpro.co.uk/shastra-workflow-enquiry';
+ const url=new URL(dest);
+ keys.forEach((key,i)=>url.searchParams.set(key,match[i]));
+ url.hash='request';
+ for(const a of document.querySelectorAll('a[href]')){
+  if(a.href===dest || a.href===dest+'#request')a.href=url.href;
+ }
+})();
+</script></body></html>

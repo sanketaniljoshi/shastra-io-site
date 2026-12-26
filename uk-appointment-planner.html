@@ -44,4 +44,20 @@ if(service===5){out65.textContent='The standard service is already at the five-m
 if(!short.checkValidity()||!Number.isInteger(t)||t>=service){out65.textContent='Use at least five whole minutes and less than the standard service time.';return}
 const gaps=[pause-start,end-resume].map(span=>span%(service+reset)),extra=gaps.map(g=>Math.floor(g/(t+reset)))
 out65.textContent=gaps.map((g,i)=>(i?'After break':'Before break')+': '+g+' minutes free, '+extra[i]+' extra, '+(g-extra[i]*(t+reset))+' minutes left.').join(' ')+' Total extra slots: '+(extra[0]+extra[1])+'.'
-}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20a%20salon%20booking%20workflow">Discuss a salon booking workflow</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss a salon booking workflow</details></footer></main></body></html>
+}})()</script><footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20a%20salon%20booking%20workflow">Discuss a salon booking workflow</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss a salon booking workflow</details></footer></main><script>
+// Preserve only public campaign codes on the review link. No storage or background requests.
+(() => {
+ const keys=['utm_source','utm_medium','utm_campaign'];
+ const q=new URLSearchParams(location.search);
+ const allowed=[["facebook", "group", "uk_salon_last_gap"], ["facebook", "group", "beauty_room_gap"], ["linkedin", "group", "family_handover"], ["youtube", "community", "uk_salon_capacity"]];
+ const match=allowed.find(row=>keys.every((key,i)=>q.getAll(key).length===1 && q.get(key)===row[i]));
+ if(!match)return;
+ const dest='https://courpro.co.uk/shastra-workflow-enquiry';
+ const url=new URL(dest);
+ keys.forEach((key,i)=>url.searchParams.set(key,match[i]));
+ url.hash='request';
+ for(const a of document.querySelectorAll('a[href]')){
+  if(a.href===dest || a.href===dest+'#request')a.href=url.href;
+ }
+})();
+</script></body></html>

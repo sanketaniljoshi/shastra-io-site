@@ -112,4 +112,20 @@ a.textContent='Units recorded: '+total+'. '+(gap>0?'Still missing: '+gap+'.':gap
  actions.hidden=false
 })();
 </script>
-<footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20supplier%20exception%20checks">Discuss supplier exception checks</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss supplier exception checks</details></footer></main></body></html>
+<footer id="enquire"><a href="mailto:sanket@hridtech.com?subject=%5BUKLabWORKFLOW01%5D%20Discuss%20supplier%20exception%20checks">Discuss supplier exception checks</a><p>Opens an email draft. Use a fictional example. Leave out personal data and attachments.</p><details><summary>Prefer to copy the address?</summary>sanket@hridtech.com<br>Subject: [UKLabWORKFLOW01] Discuss supplier exception checks</details></footer></main><script>
+// Preserve only public campaign codes on the review link. No storage or background requests.
+(() => {
+ const keys=['utm_source','utm_medium','utm_campaign'];
+ const q=new URLSearchParams(location.search);
+ const allowed=[["facebook", "organic_group", "uk_split_delivery"]];
+ const match=allowed.find(row=>keys.every((key,i)=>q.getAll(key).length===1 && q.get(key)===row[i]));
+ if(!match)return;
+ const dest='https://courpro.co.uk/shastra-workflow-enquiry';
+ const url=new URL(dest);
+ keys.forEach((key,i)=>url.searchParams.set(key,match[i]));
+ url.hash='request';
+ for(const a of document.querySelectorAll('a[href]')){
+  if(a.href===dest || a.href===dest+'#request')a.href=url.href;
+ }
+})();
+</script></body></html>
